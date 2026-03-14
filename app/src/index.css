@@ -1,0 +1,205 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 220 14% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 14% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 14% 10%;
+    --primary: 210 100% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 36 100% 50%;
+    --secondary-foreground: 220 14% 10%;
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 46%;
+    --accent: 36 100% 50%;
+    --accent-foreground: 220 14% 10%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 210 100% 45%;
+    --radius: 0.5rem;
+    
+    /* Custom Amazon-like colors */
+    --amazon-dark: 210 29% 14%;
+    --amazon-blue: 210 100% 45%;
+    --amazon-orange: 36 100% 50%;
+    --amazon-orange-hover: 36 100% 45%;
+    --amazon-light: 220 14% 96%;
+    --amazon-gray: 220 9% 46%;
+    --amazon-border: 220 13% 91%;
+    --amazon-success: 142 76% 36%;
+    --amazon-warning: 38 92% 50%;
+    --amazon-error: 0 84% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+}
+
+@layer components {
+  /* Amazon-style button */
+  .btn-amazon {
+    @apply inline-flex items-center justify-center px-4 py-2 rounded-md font-medium transition-all duration-200;
+    background: linear-gradient(to bottom, #ffd814, #f7ca00);
+    border: 1px solid #fcd200;
+    color: #0f1111;
+  }
+  .btn-amazon:hover {
+    background: linear-gradient(to bottom, #f7ca00, #f0b800);
+  }
+  
+  /* Primary button */
+  .btn-primary-amazon {
+    @apply inline-flex items-center justify-center px-4 py-2 rounded-md font-medium transition-all duration-200;
+    background: linear-gradient(to bottom, #2874f0, #1a5dc7);
+    border: 1px solid #1a5dc7;
+    color: white;
+  }
+  .btn-primary-amazon:hover {
+    background: linear-gradient(to bottom, #1a5dc7, #154ba3);
+  }
+  
+  /* Product card hover effect */
+  .product-card {
+    @apply transition-all duration-300;
+  }
+  .product-card:hover {
+    @apply shadow-xl;
+    transform: translateY(-4px);
+  }
+  
+  /* Category card */
+  .category-card {
+    @apply transition-all duration-300 cursor-pointer;
+  }
+  .category-card:hover {
+    @apply shadow-lg;
+    transform: scale(1.02);
+  }
+  
+  /* Price styling */
+  .price-current {
+    @apply text-2xl font-bold text-gray-900;
+  }
+  .price-original {
+    @apply text-sm text-gray-500 line-through;
+  }
+  .price-discount {
+    @apply text-sm font-medium text-green-600;
+  }
+  
+  /* Rating stars */
+  .star-filled {
+    @apply text-yellow-400 fill-yellow-400;
+  }
+  .star-empty {
+    @apply text-gray-300;
+  }
+  
+  /* Section headers */
+  .section-title {
+    @apply text-2xl md:text-3xl font-bold text-gray-900 mb-6;
+  }
+  
+  /* Breadcrumb */
+  .breadcrumb {
+    @apply flex items-center gap-2 text-sm text-gray-600;
+  }
+  .breadcrumb a:hover {
+    @apply text-gray-900 underline;
+  }
+  
+  /* Badge styles */
+  .badge-sale {
+    @apply bg-red-500 text-white text-xs font-bold px-2 py-1 rounded;
+  }
+  .badge-new {
+    @apply bg-green-500 text-white text-xs font-bold px-2 py-1 rounded;
+  }
+  .badge-featured {
+    @apply bg-amber-500 text-white text-xs font-bold px-2 py-1 rounded;
+  }
+  
+  /* Loading skeleton */
+  .skeleton {
+    @apply animate-pulse bg-gray-200 rounded;
+  }
+  
+  /* Image container */
+  .img-container {
+    @apply overflow-hidden bg-gray-100;
+  }
+  .img-container img {
+    @apply w-full h-full object-cover transition-transform duration-300;
+  }
+  .img-container:hover img {
+    @apply scale-105;
+  }
+  
+  /* Navigation dropdown */
+  .nav-dropdown {
+    @apply absolute top-full left-0 w-64 bg-white shadow-xl rounded-b-lg border border-gray-200 opacity-0 invisible transition-all duration-200 z-50;
+  }
+  .group:hover .nav-dropdown {
+    @apply opacity-100 visible;
+  }
+  
+  /* Search input */
+  .search-input {
+    @apply w-full pl-4 pr-12 py-2.5 border-2 border-transparent rounded-l-md focus:outline-none focus:border-amber-400;
+  }
+  
+  /* Cart badge */
+  .cart-badge {
+    @apply absolute -top-1 -right-1 bg-amber-400 text-gray-900 text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center;
+  }
+  
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-gray-100;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-400 rounded;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-500;
+  }
+}
+
+@layer utilities {
+  .line-clamp-1 {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}

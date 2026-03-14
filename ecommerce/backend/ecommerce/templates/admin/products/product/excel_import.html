@@ -1,0 +1,59 @@
+{% extends "admin/base_site.html" %}
+{% load i18n admin_urls static %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+    <a href="{% url 'admin:index' %}">{% trans 'Home' %}</a>
+    &rsaquo; <a href="{% url 'admin:app_list' app_label=opts.app_label %}">{{ opts.app_config.verbose_name }}</a>
+    &rsaquo; <a href="{% url opts|admin_urlname:'changelist' %}">{{ opts.verbose_name_plural|capfirst }}</a>
+    &rsaquo; {% trans 'Import from Excel' %}
+</div>
+{% endblock %}
+
+{% block content %}
+<div id="content-main">
+    <form action="" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div>
+            <fieldset class="module aligned">
+                <h2>{% trans 'Upload Excel File' %}</h2>
+                <div class="form-row">
+                    {{ form.excel_file.errors }}
+                    {{ form.excel_file.label_tag }}
+                    {{ form.excel_file }}
+                    <p class="help">{{ form.excel_file.help_text }}</p>
+                </div>
+            </fieldset>
+
+            <div class="submit-row">
+                <input type="submit" value="{% trans 'Upload' %}" class="default" name="_save">
+            </div>
+
+            <fieldset class="module aligned">
+                <h2>Expected Columns (Row 1 Header)</h2>
+                <p style="padding-left:14px; margin-bottom: 10px;">The document must have these exact column headers:
+                </p>
+                <ul style="padding-left:35px; margin-bottom: 20px;">
+                    <li><strong>Vendor</strong> (Match with Vendor Store Name)</li>
+                    <li><strong>Category</strong> (Match with ProductCategory Name)</li>
+                    <li><strong>Name</strong></li>
+                    <li><strong>Description</strong></li>
+                    <li><strong>Price</strong></li>
+                    <li><strong>Stock Quantity</strong></li>
+                </ul>
+                <p style="padding-left:14px; margin-bottom: 10px;">Optional headers:</p>
+                <ul style="padding-left:35px; margin-bottom: 20px;">
+                    <li><strong>Slug</strong> (Auto-generated if empty)</li>
+                    <li><strong>Sku</strong></li>
+                    <li><strong>Short Description</strong></li>
+                    <li><strong>Product Type</strong> (physical, digital, service, food - default: physical)</li>
+                    <li><strong>Status</strong> (draft, active, inactive, etc - default: draft)</li>
+                    <li><strong>Compare At Price</strong></li>
+                    <li><strong>Cost Price</strong></li>
+                    <li><strong>Low Stock Threshold</strong></li>
+                </ul>
+            </fieldset>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,15 @@
+node_modules/
+dist/
+build/
+.env
+__pycache__/
+*.py[cod]
+*$py.class
+*.log
+*.sqlite3
+db.sqlite3
+venv/
+env/
+.venv/
+check_db*.py
+fix_products*.py

@@ -1,0 +1,14 @@
+[project]
+name = "marketplace"
+
+[[service]]
+name = "frontend"
+path = "app"
+[service.build]
+dockerfile = "app/Dockerfile"
+
+[[service]]
+name = "backend"
+path = "ecommerce/backend"
+[service.build]
+dockerfile = "ecommerce/backend/Dockerfile"
